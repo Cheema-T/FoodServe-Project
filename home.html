@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Welcome to FoodServe</h1>
+        <p class="lead">Delicious meals delivered to your doorstep</p>
+        <a href="{% url 'menu' %}" class="btn btn-light btn-lg mt-3">View Our Menu</a>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="bi bi-cart-check display-3 text-success"></i>
+                    <h3 class="card-title">Easy Ordering</h3>
+                    <p class="card-text">Browse our menu and place your order in just a few clicks.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="bi bi-truck display-3 text-success"></i>
+                    <h3 class="card-title">Fast Delivery</h3>
+                    <p class="card-text">Hot and fresh food delivered right to your door.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <i class="bi bi-headset display-3 text-success"></i>
+                    <h3 class="card-title">24/7 Support</h3>
+                    <p class="card-text">Our support team is always here to help you.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

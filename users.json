@@ -1,0 +1,78 @@
+[
+  {
+    "model": "accounts.customuser",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$testpasswordhash1234567890$fakepasswordhashnotreal",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "",
+      "last_name": "",
+      "email": "admin@admin.com",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2026-01-01T00:00:00Z",
+      "role": "ADMIN",
+      "phone_number": "",
+      "address": ""
+    }
+  },
+  {
+    "model": "accounts.customuser",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$testpasswordhash1234567890$fakepasswordhashnotreal",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "user1",
+      "first_name": "John",
+      "last_name": "Customer",
+      "email": "user1@user1.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-01-01T00:00:00Z",
+      "role": "CUSTOMER",
+      "phone_number": "0871234567",
+      "address": "123 Main Street, Dublin"
+    }
+  },
+  {
+    "model": "accounts.customuser",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$testpasswordhash1234567890$fakepasswordhashnotreal",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "staff1",
+      "first_name": "Mary",
+      "last_name": "Chef",
+      "email": "staff1@staff1.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-01-01T00:00:00Z",
+      "role": "STAFF",
+      "phone_number": "",
+      "address": ""
+    }
+  },
+  {
+    "model": "accounts.customuser",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$870000$testpasswordhash1234567890$fakepasswordhashnotreal",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "agent1",
+      "first_name": "Sarah",
+      "last_name": "Support",
+      "email": "agent1@agent1.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-01-01T00:00:00Z",
+      "role": "AGENT",
+      "phone_number": "",
+      "address": ""
+    }
+  }
+]

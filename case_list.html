@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Support Cases{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Support Cases</h1>
+        <a href="{% url 'create_case' %}" class="btn btn-success">Create New Case</a>
+    </div>
+    <table class="table">
+        <thead><tr><th>Case #</th><th>Subject</th><th>Type</th><th>Priority</th><th>Status</th><th>Date</th><th></th></tr></thead>
+        <tbody>
+            {% for case in cases %}
+            <tr>
+                <td>#{{ case.id }}</td>
+                <td>{{ case.subject }}</td>
+                <td>{{ case.get_case_type_display }}</td>
+                <td><span class="badge bg-{% if case.priority == 'URGENT' %}danger{% elif case.priority == 'HIGH' %}warning{% else %}info{% endif %}">{{ case.get_priority_display }}</span></td>
+                <td>{{ case.get_status_display }}</td>
+                <td>{{ case.created_at|date:"d/m/Y" }}</td>
+                <td><a href="{% url 'case_detail' case.id %}" class="btn btn-sm btn-outline-primary">View</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">No support cases found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

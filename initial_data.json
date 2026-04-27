@@ -1,0 +1,168 @@
+[
+  {
+    "model": "menu.foodcategory",
+    "pk": 1,
+    "fields": {
+      "name": "Appetizers",
+      "slug": "appetizers",
+      "description": "Start your meal right",
+      "created_at": "2026-04-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "menu.foodcategory",
+    "pk": 2,
+    "fields": {
+      "name": "Main Courses",
+      "slug": "main-courses",
+      "description": "Hearty and filling meals",
+      "created_at": "2026-04-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "menu.foodcategory",
+    "pk": 3,
+    "fields": {
+      "name": "Desserts",
+      "slug": "desserts",
+      "description": "Sweet treats",
+      "created_at": "2026-04-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "menu.foodcategory",
+    "pk": 4,
+    "fields": {
+      "name": "Drinks",
+      "slug": "drinks",
+      "description": "Refreshing beverages",
+      "created_at": "2026-04-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "menu.fooditem",
+    "pk": 1,
+    "fields": {
+      "name": "Caesar Salad",
+      "slug": "caesar-salad",
+      "category": 1,
+      "description": "Fresh romaine lettuce with Caesar dressing, croutons and parmesan cheese",
+      "price": "7.50",
+      "image": "food_images/default_food.jpg",
+      "is_available": true,
+      "spice_level": "MILD",
+      "dietary_info": "VEG",
+      "preparation_time": 10,
+      "created_at": "2026-04-27T10:00:00Z",
+      "updated_at": "2026-04-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "menu.fooditem",
+    "pk": 2,
+    "fields": {
+      "name": "Spicy Chicken Wings",
+      "slug": "spicy-chicken-wings",
+      "category": 1,
+      "description": "Crispy wings tossed in our signature hot sauce",
+      "price": "9.00",
+      "image": "food_images/default_food.jpg",
+      "is_available": true,
+      "spice_level": "HOT",
+      "dietary_info": "NONE",
+      "preparation_time": 15,
+      "created_at": "2026-04-27T10:00:00Z",
+      "updated_at": "2026-04-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "menu.fooditem",
+    "pk": 3,
+    "fields": {
+      "name": "Margherita Pizza",
+      "slug": "margherita-pizza",
+      "category": 2,
+      "description": "Classic pizza with tomato sauce, mozzarella and fresh basil",
+      "price": "12.00",
+      "image": "food_images/default_food.jpg",
+      "is_available": true,
+      "spice_level": "MILD",
+      "dietary_info": "VEG",
+      "preparation_time": 20,
+      "created_at": "2026-04-27T10:00:00Z",
+      "updated_at": "2026-04-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "menu.fooditem",
+    "pk": 4,
+    "fields": {
+      "name": "Beef Burger",
+      "slug": "beef-burger",
+      "category": 2,
+      "description": "Juicy beef patty with lettuce, tomato, and special sauce",
+      "price": "11.50",
+      "image": "food_images/default_food.jpg",
+      "is_available": true,
+      "spice_level": "MEDIUM",
+      "dietary_info": "NONE",
+      "preparation_time": 15,
+      "created_at": "2026-04-27T10:00:00Z",
+      "updated_at": "2026-04-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "menu.fooditem",
+    "pk": 5,
+    "fields": {
+      "name": "Pad Thai",
+      "slug": "pad-thai",
+      "category": 2,
+      "description": "Thai rice noodles with shrimp, peanuts, and tamarind sauce",
+      "price": "13.00",
+      "image": "food_images/default_food.jpg",
+      "is_available": true,
+      "spice_level": "MEDIUM",
+      "dietary_info": "NONE",
+      "preparation_time": 18,
+      "created_at": "2026-04-27T10:00:00Z",
+      "updated_at": "2026-04-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "menu.fooditem",
+    "pk": 6,
+    "fields": {
+      "name": "Chocolate Brownie",
+      "slug": "chocolate-brownie",
+      "category": 3,
+      "description": "Warm chocolate brownie with vanilla ice cream",
+      "price": "6.50",
+      "image": "food_images/default_food.jpg",
+      "is_available": true,
+      "spice_level": "MILD",
+      "dietary_info": "VEG",
+      "preparation_time": 8,
+      "created_at": "2026-04-27T10:00:00Z",
+      "updated_at": "2026-04-27T10:00:00Z"
+    }
+  },
+  {
+    "model": "menu.fooditem",
+    "pk": 7,
+    "fields": {
+      "name": "Fresh Orange Juice",
+      "slug": "fresh-orange-juice",
+      "category": 4,
+      "description": "Freshly squeezed orange juice",
+      "price": "4.00",
+      "image": "food_images/default_food.jpg",
+      "is_available": true,
+      "spice_level": "MILD",
+      "dietary_info": "VEGAN",
+      "preparation_time": 2,
+      "created_at": "2026-04-27T10:00:00Z",
+      "updated_at": "2026-04-27T10:00:00Z"
+    }
+  }
+]

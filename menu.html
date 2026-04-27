@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Menu{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">Our Menu</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <form method="GET" class="d-flex">
+                <input type="text" name="search" class="form-control me-2" placeholder="Search food..." value="{{ search_query }}">
+                <button type="submit" class="btn btn-success">Search</button>
+            </form>
+        </div>
+        <div class="col-md-4 text-end">
+            {% if user.is_staff_member or user.is_admin_user %}
+            <a href="{% url 'add_food' %}" class="btn btn-primary">Add Food Item</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <a href="{% url 'menu' %}" class="btn btn-outline-success me-2 {% if not current_category %}active{% endif %}">All</a>
+            {% for category in categories %}
+            <a href="?category={{ category.slug }}" class="btn btn-outline-success me-2 {% if current_category == category.slug %}active{% endif %}">{{ category.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="row">
+        {% for item in food_items %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.name }}</h5>
+                    <span class="badge bg-info">{{ item.category.name }}</span>
+                    <span class="badge bg-secondary">{{ item.get_spice_level_display }}</span>
+                    <p class="card-text mt-2">{{ item.description|truncatechars:80 }}</p>
+                    <p class="card-text"><strong>€{{ item.price }}</strong></p>
+                    <p class="card-text"><small class="text-muted">Prep time: {{ item.preparation_time }} mins</small></p>
+                </div>
+                <div class="card-footer bg-white">
+                    <a href="{% url 'food_detail' item.slug %}" class="btn btn-outline-success btn-sm">Details</a>
+                    {% if user.is_authenticated and user.is_customer %}
+                    <a href="{% url 'add_to_cart' item.id %}" class="btn btn-success btn-sm float-end">Add to Cart</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12"><p class="text-center">No food items available.</p></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

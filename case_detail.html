@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Case #{{ case.id }}{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1>Case #{{ case.id }}: {{ case.subject }}</h1>
+    <div class="row">
+        <div class="col-md-8">
+            <p><strong>Type:</strong> {{ case.get_case_type_display }}</p>
+            <p><strong>Priority:</strong> {{ case.get_priority_display }}</p>
+            <p><strong>Status:</strong> {{ case.get_status_display }}</p>
+            <p><strong>Customer:</strong> {{ case.customer.username }}</p>
+            {% if case.assigned_agent %}<p><strong>Agent:</strong> {{ case.assigned_agent.username }}</p>{% endif %}
+            <p><strong>Created:</strong> {{ case.created_at|date:"d/m/Y H:i" }}</p>
+            <p><strong>Description:</strong> {{ case.description }}</p>
+            {% if case.resolution_notes %}
+            <p><strong>Resolution:</strong> {{ case.resolution_notes }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <h3 class="mt-4">Messages</h3>
+    {% for msg in case_messages %}
+    <div class="card mb-2">
+        <div class="card-body">
+            <strong>{{ msg.sender.username }}</strong> <small class="text-muted">{{ msg.created_at|date:"d/m/Y H:i" }}</small>
+            <p class="mt-1">{{ msg.message }}</p>
+        </div>
+    </div>
+    {% empty %}
+    <p>No messages yet.</p>
+    {% endfor %}
+
+    <form method="POST" class="mt-3">
+        {% csrf_token %}
+        {{ message_form|crispy }}
+        <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+
+    {% if user.is_agent or user.is_admin_user %}
+    <a href="{% url 'update_case' case.id %}" class="btn btn-warning mt-3">Update Case</a>
+    {% endif %}
+
+    <a href="{% url 'my_cases' %}" class="btn btn-secondary mt-3">Back to Cases</a>
+</div>
+{% endblock %}
